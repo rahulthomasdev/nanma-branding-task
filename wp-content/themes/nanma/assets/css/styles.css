@@ -90,7 +90,8 @@ body.admin-bar .navbar {
 }
 @media screen and (max-width: 768px) {
   .logo {
-    max-height: 42px;
+    max-height: 46px;
+    max-width: 115px;
   }
 }
 
@@ -408,6 +409,7 @@ body.admin-bar .navbar {
   }
   .hero .hero-image-wrapper {
     width: 100%;
+    z-index: -1;
   }
   .hero .hero-image {
     width: 100%;
