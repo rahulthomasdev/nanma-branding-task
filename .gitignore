@@ -1,0 +1,30 @@
+# Ignore everything
+*
+
+# Allow git essentials
+!.gitignore
+!README.md
+!.env.example
+!db.sql
+
+# Allow DB + plugin list
+!database.sql
+!plugins.txt
+
+# Allow wp-content structure
+!wp-content/
+wp-content/*
+
+# Allow only theme
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/nanma/
+!wp-content/themes/nanma/**
+
+# Ignore everything else in wp-content
+wp-content/plugins/
+!wp-content/uploads/
+wp-content/cache/
+
+# Ignore env
+.env
