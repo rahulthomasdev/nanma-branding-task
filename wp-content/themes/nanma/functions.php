@@ -373,23 +373,26 @@ function cf7gs_append_row($row_data) {
 }
 
 // hook into cf7
-add_action('wpcf7_mail_sent', function($contact_form) {
+function nanma_cf7_to_sheets( $contact_form ) {
     $submission = WPCF7_Submission::get_instance();
-    if (!$submission) return;
+    if ( ! $submission ) return;
 
     $data = $submission->get_posted_data();
 
     $row = [
-        current_time('Y-m-d H:i:s'),           // Timestamp
-        sanitize_text_field($data['your-name']    ?? ''),
-        sanitize_email($data['your-email']        ?? ''),
-        sanitize_text_field($data['your-phone']   ?? ''),
-        sanitize_text_field($data['your-subject'] ?? ''),
-        sanitize_textarea_field($data['your-message'] ?? ''),
+        current_time( 'Y-m-d H:i:s' ),
+        sanitize_text_field( $data['your-name']      ?? '' ),
+        sanitize_email(      $data['your-email']     ?? '' ),
+        sanitize_text_field( $data['your-phone']     ?? '' ),
+        sanitize_text_field( $data['your-subject']   ?? '' ),
+        sanitize_textarea_field( $data['your-message'] ?? '' ),
     ];
 
-    cf7gs_append_row($row);
-});
+    cf7gs_append_row( $row );
+}
+
+add_action( 'wpcf7_mail_sent',   'nanma_cf7_to_sheets' );
+add_action( 'wpcf7_mail_failed', 'nanma_cf7_to_sheets' );
 
 
 add_action( 'pre_get_posts', function( $query ) {
